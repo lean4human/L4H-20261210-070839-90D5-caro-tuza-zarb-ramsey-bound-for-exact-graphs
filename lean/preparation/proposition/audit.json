@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target keeps all natural-number orders and explicitly handles the admissible lower boundary k = 3 without adding an unmentioned exception.",
+      "clause": "source-statement",
+      "conclusion": "The inequality direction is preserved as m ≤ r, hence f(H) ≤ R(H,K_k) at the least Ramsey-good order.",
+      "definitions": "The target's wishpool_target_prop is the all-orders reformulation of the source's largest exact-host order bound.",
+      "dependencies": "The source locator is arXiv:2605.22077v2 §7 Open Problem 2 item 2, and the upstream result is fixed at c3ae0a23f40c23701aa24715c370ab49419de14b.",
+      "hypotheses": "The exclusions H ≠ K_k and H ≠ E_k become H ≠ ⊤ and H ≠ ⊥ on Fin k, with the same k ≥ 3 restriction.",
+      "nonvacuity": "The fixed matching counterexample shows the universal statement is meaningful and false at k = 3, m = 4, and r = 3.",
+      "quantifiers": "The source ranges over every k ≥ 3 and every finite simple H on k vertices, while the target quantifies k and H before all Ramsey-good r and exact hosts.",
+      "scope_and_credit": "Caro, Tuza, and Zarb posed the question and provided the exact-host value used in the counterexample. The fixed TrureTuring declaration establishes the formal negation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because both compared graphs have vertex type Fin k, injective containment maps are spanning bijections, so no extra non-spanning case is admitted.",
+      "clause": "exactness-definition",
+      "conclusion": "The second branch negates both H ⊑ G.comap e and G.comap e ⊑ H, exactly the source's incomparability condition.",
+      "definitions": "G.comap e is the induced graph on the selected vertices, and Nonempty (H ≃g G.comap e) is the source's isomorphic branch.",
+      "dependencies": "The definition imports Mathlib.Combinatorics.SimpleGraph.Copy, whose ⊑ relation is ordinary edge-preserving subgraph containment.",
+      "hypotheses": "The first conjunct k ≤ m enforces a host with at least k vertices before any induced-subgraph condition is used.",
+      "nonvacuity": "The upstream matchingExact proof witnesses the isomorphism branch for every three-vertex embedding into the four-vertex matching.",
+      "quantifiers": "For every embedding e : Fin k ↪ Fin m the target checks the induced graph, covering every k-vertex subset and every relabelling of it.",
+      "scope_and_credit": "This definition formalizes the paper's exactness notion and carries no new mathematical claim or attribution beyond the cited source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An injective vertex map between two k-element sets is bijective, which explains why the exactness comparison uses spanning containment.",
+      "clause": "ordinary-containment",
+      "conclusion": "The first containment test rules out a copy of H in the induced graph and the second rules out a copy in the reverse direction.",
+      "definitions": "In the frozen Target, ⊑ denotes ordinary subgraph containment, and the comap used in exactness gives the induced comparison graph.",
+      "dependencies": "The paper defines ordinary containment in §1 and the frozen target imports Mathlib.Combinatorics.SimpleGraph.Copy for the corresponding relation.",
+      "hypotheses": "The two graphs in the incomparability tests have the same order k, while Ramsey containment allows the host order r to differ.",
+      "nonvacuity": "The fixed theorem uses a nontrivial copy of the single-edge triple in any three-vertex graph that has an edge.",
+      "quantifiers": "Ordinary containment asks for an injective vertex map that preserves each edge of the graph being copied.",
+      "scope_and_credit": "The formal containment relation corresponds to the convention used throughout the authors’ statement and definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For r < k neither disjunct can hold in an r-vertex graph because each copy requires an injection from Fin k to Fin r.",
+      "clause": "ramsey-definition",
+      "conclusion": "The target's m ≤ r conclusion uses the same upper-bound direction as f(H) ≤ R(H,K_k), with goodness instantiated at the least threshold.",
+      "definitions": "The first disjunct is ordinary containment of H, and top on Fin k is K_k, so containment in Gᶜ is the complement-clique alternative.",
+      "dependencies": "The paper's §1 Ramsey convention and the frozen README definition both use ordinary subgraph containment, matching the Mathlib relation in Target.lean.",
+      "hypotheses": "The pattern remains on Fin k and the order r is unrestricted in ℕ, as in the least-order Ramsey formulation.",
+      "nonvacuity": "The fixed theorem proves RamseyGood for the single-edge triple at r = 3 by separating graphs with an edge from edgeless graphs.",
+      "quantifiers": "For a fixed r the target quantifies every SimpleGraph (Fin r), exactly the finite Ramsey-good condition at order r.",
+      "scope_and_credit": "The source uses the classical Ramsey convention of ordinary containment in the original graph or its complement, as expressed by the Lean predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The v2 source includes k = 3 and does not exclude the single-edge triple, which is exactly the boundary used by the upstream disproof.",
+      "clause": "source-credit",
+      "conclusion": "The source records an open problem, while the fixed TrureTuring result separately proves its negation through a concrete counterexample.",
+      "definitions": "The paper's §1 defines containment, exactness, f(H), and the Ramsey convention used by the §7 problem.",
+      "dependencies": "The fixed source revision is d9cbd17f683b8bcea334a7b3a09fcf7260886043 and the upstream theorem revision is c3ae0a23f40c23701aa24715c370ab49419de14b.",
+      "hypotheses": "The v2 HTML anchor and frozen README identify the second numbered item under Conclusion §7 without importing a different version or question.",
+      "nonvacuity": "Fact 2.1(7) records f(K_2 ⊔ K_1) = 4, and the fixed declaration supplies the matching and Ramsey-good witnesses used for the refutation.",
+      "quantifiers": "The cited source explicitly asks the statement for every graph on k ≥ 3 vertices outside the two excluded extremes.",
+      "scope_and_credit": "The form tag records the authors’ open question in §7. The written-result registration reflects the direct consequence of their exact-host value together with the order-three Ramsey observation documented in priorCredit. The formal refutation has separate TrureTuring credit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Chinese display places \\,? after the inequality as question punctuation, and the English text places its question mark after the display. Both encodings preserve the lower boundary k = 3.",
+      "clause": "bilingual-formula",
+      "conclusion": "The English display is exactly f(H) ≤ R(H,K_k); the Chinese display has the same inequality and KaTeX parses it without warnings.",
+      "definitions": "Both language fields define f(H) as the largest order of an H-exact graph and use the same Ramsey number notation R(H,K_k).",
+      "dependencies": "The formula-render-0899 record uses KaTeX 0.19.1 and reports an empty warning list for every English and Chinese formula token.",
+      "hypotheses": "The English and Chinese formulas both exclude K_k and E_k and retain the exact graph condition in prose.",
+      "nonvacuity": "The exact host and Ramsey-good hypotheses are jointly satisfiable at orders four and three in the pinned refutation.",
+      "quantifiers": "Both language statements contain the same k ≥ 3, graph H on k vertices, and universal-for-such-k-and-H quantifier wording.",
+      "scope_and_credit": "The bilingual fields preserve the source’s positive universal inequality as a question. The fixed Lean declaration supplies the disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3d5c0b289150e7b0eeaa794d152a2d665ba8751ad2c7ab9a08d26d7f67e33f4",
+  "repository": "lean4human/L4H-20261210-070839-90D5-caro-tuza-zarb-ramsey-bound-for-exact-graphs",
+  "reviewer_operation": "site-review-lG-qLf33v1JmFTrYVTp8qFf_P8gtOK54fXZkJJ-rvP4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README captures the second numbered open problem in arXiv:2605.22077v2 §7 and the relevant definitions from §1. Finite relabeling preserves containment, induced subgraphs, isomorphism, and complement. Theorem 4.2 gives a finite exact-host maximum and H itself is exact. Finite Ramsey theory guarantees a good order, and goodness persists at larger orders by restriction and extension of the copy. Thus the README inequality implies the Lean m ≤ r claim by maximality of f(H) and minimality of R(H,K_k). Conversely, instantiate r at R(H,K_k) and take an exact host of maximum order. The positive polarity, k = 3 boundary, both exclusions, and all graphs are covered, and the decoded bilingual formulas agree.",
+  "source_digest": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835",
+  "target_id": "proposition"
+}

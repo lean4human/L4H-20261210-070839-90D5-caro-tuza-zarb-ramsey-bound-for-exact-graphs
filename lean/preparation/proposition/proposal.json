@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k\\ge 3$ and let $H$ be a finite simple graph on $k$ vertices with $H\\ne K_k$ and $H\\ne E_k$. Let $f(H)$ be the largest order of an $H$-exact graph. Does the inequality\n$$\nf(H)\\le R(H,K_k)\n$$\nhold for every such $k$ and $H$?",
+      "id": "source-statement",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (H : SimpleGraph (Fin k)), 3 ≤ k → H ≠ ⊤ → H ≠ ⊥ →\n    ∀ r : ℕ, caroTuzaZarbRamseyGood H r →\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)), caroTuzaZarbExact H G → m ≤ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A finite simple graph $G$ is $H$-exact if $|V(G)|\\ge k$ and for each $k$-vertex subset $S\\subseteq V(G)$, the induced graph $G[S]$ is either isomorphic to $H$ or incomparable with $H$, meaning neither graph contains the other.",
+      "id": "exactness-definition",
+      "lean_fragment": "def caroTuzaZarbExact {k m : ℕ} (H : SimpleGraph (Fin k)) (G : SimpleGraph (Fin m)) : Prop :=\n  k ≤ m ∧ ∀ e : Fin k ↪ Fin m,\n    Nonempty (H ≃g G.comap e) ∨\n      (¬ (H ⊑ G.comap e) ∧ ¬ (G.comap e ⊑ H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph contains another graph if an injective map of vertices preserves edges. The map may send a nonedge to an edge. For two graphs on $k$ vertices, such a copy is spanning.",
+      "id": "ordinary-containment",
+      "lean_fragment": "(¬ (H ⊑ G.comap e) ∧ ¬ (G.comap e ⊑ H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Ramsey number $R(H,K_k)$ is the least nonnegative integer $r$ such that every simple graph on $r$ vertices contains $H$ or its complement contains $K_k$.",
+      "id": "ramsey-definition",
+      "lean_fragment": "def caroTuzaZarbRamseyGood {k : ℕ} (H : SimpleGraph (Fin k)) (r : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin r), H ⊑ G ∨ (⊤ : SimpleGraph (Fin k)) ⊑ Gᶜ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Yair Caro, Zsolt Tuza, and Christina Zarb, Induced/Incomparable versus Ramsey, arXiv:2605.22077v2 (2026), DOI 10.48550/arXiv.2605.22077. arXiv:2605.22077v2, §7 (Conclusion), Open Problem 2, second numbered item.",
+      "id": "source-credit",
+      "lean_fragment": "/-- Open Problem 2 of arXiv:2605.22077v2. The least Ramsey-good order is\n`R(H, Kₖ)`, and the maximum order of an exact host for `H` is `f(H)`. -/",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the inequality\n$$\nf(H)\\le R(H,K_k)\n$$\nhold for every such $k$ and $H$?",
+      "id": "bilingual-formula",
+      "lean_fragment": "∀ r : ℕ, caroTuzaZarbRamseyGood H r →\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)), caroTuzaZarbExact H G → m ≤ r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-d9cbd17f683b8bcea334a7b3a09fcf7260886043",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expands that question into exactness and Ramsey-good predicates over finite simple graphs and retains every universal quantifier.",
+      "credit": "Caro, Tuza, and Zarb posed the question and established the exact-host value used in the counterexample. The fixed TrureTuring declaration supplies the formal disproof.",
+      "motivation": "Section 7 of the cited paper asks whether the ordinary Ramsey threshold bounds every exact host for each admissible pattern graph.",
+      "statement": "Let $k\\ge 3$ and let $H$ be a finite simple graph on $k$ vertices with $H\\ne K_k$ and $H\\ne E_k$. Let $f(H)$ be the largest order of an $H$-exact graph. Does the inequality\n$$\nf(H)\\le R(H,K_k)\n$$\nhold for every such $k$ and $H$?",
+      "title": "Caro–Tuza–Zarb Open Problem 2 on the Ramsey bound for exact graphs"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题把该问题展开为有限简单图上的精确性和 Ramsey-good 定义，并保留全部全称量词。",
+      "credit": "Caro、Tuza 和 Zarb 提出该问题，并给出反例使用的精确宿主极值。固定的 TrureTuring 声明提供形式化否证。",
+      "motivation": "论文第 7 节询问普通拉姆齐阈值是否限制每个合格模式图的所有精确宿主阶数。",
+      "statement": "设 $k\\ge 3$，$H$ 是一个有 $k$ 个顶点的有限简单图，且 $H\\ne K_k$、$H\\ne E_k$。记 $f(H)$ 为 $H$-精确图的最大阶数。对所有这样的 $k$ 和 $H$，是否都有\n$$\nf(H)\\le R(H,K_k)\\,?\n$$",
+      "title": "Caro–Tuza–Zarb 开放问题 2 中精确图的拉姆齐上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070839-90D5-caro-tuza-zarb-ramsey-bound-for-exact-graphs",
+  "review_scope": {
+    "boundary_cases": "The k ≥ 3 premise and complete or edgeless exclusions are explicit. Orders r < k cannot satisfy the Ramsey-good disjunction because neither side has an injection of k vertices, so no unsupported boundary case is introduced.",
+    "correspondence": {
+      "conclusion": "The target concludes m ≤ r for every exact host and every Ramsey-good order, which specializes at the least good order to the displayed f(H) ≤ R(H,K_k) direction.",
+      "correspondence": "Both decoded translations preserve the quantifiers, exclusions, and upper bound. Their inline and display delimiters, single command backslashes, and subscripts match the KaTeX 0.19.1 records. The Chinese display uses \\,? for question punctuation.",
+      "definitions": "The README and paper define H-exactness by induced k-vertex subgraphs that are copies of H or incomparable in both ordinary containment directions, matching G.comap e and the two negated ⊑ tests.",
+      "hypotheses": "The target uses 3 ≤ k, H ≠ ⊤, and H ≠ ⊥ on SimpleGraph (Fin k), which are exactly the finite simple graph order and complete/edgeless exclusions in the source.",
+      "reviewer": "site-review-lG-qLf33v1JmFTrYVTp8qFf_P8gtOK54fXZkJJ-rvP4",
+      "scope": "The fixed source is arXiv:2605.22077v2 §7 Open Problem 2 item 2. The same-paper independent coordinates are §7 Open Problem 1, its alternative two-sided tree bound, and §1 introductory problem 2 on g(H).",
+      "source_statement": "The paper's second numbered item in §7 asks for f(H) ≤ R(H,K_k) for every graph H on k ≥ 3 vertices outside {K_k,E_k}; the frozen target states the corresponding universal implication."
+    },
+    "dependencies": "The solution imports Target and the fixed TrureTuring module at commit c3ae0a23f40c23701aa24715c370ab49419de14b, whose result declaration has the same quantifier structure and proves the negation.",
+    "domains": "All variables range over finite simple graphs represented on Fin k, Fin m, or Fin r, and each embedding is an injective vertex map as required by the source's ordinary subgraph containment.",
+    "nonvacuity": "For every admissible H the pattern itself is an exact host, and finite Ramsey theory supplies a good order. The fixed refutation witnesses both hypotheses at m = 4 and r = 3.",
+    "preparer": "site-publication-d9cbd17f683b8bcea334a7b3a09fcf7260886043",
+    "reviewer": "site-review-lG-qLf33v1JmFTrYVTp8qFf_P8gtOK54fXZkJJ-rvP4",
+    "source_sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835",
+    "target_digest": "b4c84cf2a8a38e046a1c78e47766cd0ec86b512fa935049cd6d2af9b18be69d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Zsolt Tuza",
+      "Christina Zarb"
+    ],
+    "locator": "arXiv:2605.22077v2, §7 (Conclusion), Open Problem 2, second numbered item.",
+    "path": "README.md",
+    "prior_credit": "Caro, Tuza, and Zarb pose the bound in §7 and give $f(K_2\\sqcup K_1)=4$ in Fact 2.1(7). Proposition 3.5 supplies the four-cycle for the complementary pattern $P_3$, and Fact 2.1(5–6) transfers exactness and the value to the single-edge triple with host $2K_2$. Every three-vertex graph with an edge contains the single-edge triple as an ordinary subgraph. An edgeless triple has complete complement, and graphs of order less than three cannot contain either three-vertex pattern on the required side. Thus $R(K_2\\sqcup K_1,K_3)=3$ and the source's exact value yields a counterexample. The cited TrureTuring theorem formally refutes the universal bound using the order-four matching and Ramsey goodness at order three.",
+    "revision": "d9cbd17f683b8bcea334a7b3a09fcf7260886043",
+    "sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835"
+  },
+  "source_digest": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835",
+  "sources": {
+    "README.md": {
+      "sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Copy\n\nopen scoped SimpleGraph\n\n/-- A host is exact for a pattern when each induced graph of the pattern's order\nis isomorphic to the pattern or the two graphs are incomparable as spanning subgraphs. -/\ndef caroTuzaZarbExact {k m : ℕ} (H : SimpleGraph (Fin k)) (G : SimpleGraph (Fin m)) : Prop :=\n  k ≤ m ∧ ∀ e : Fin k ↪ Fin m,\n    Nonempty (H ≃g G.comap e) ∨\n      (¬ (H ⊑ G.comap e) ∧ ¬ (G.comap e ⊑ H))\n\n/-- At order `r`, every graph contains the pattern or its complement contains\na clique of the pattern's order. Both copies use ordinary subgraph containment. -/\ndef caroTuzaZarbRamseyGood {k : ℕ} (H : SimpleGraph (Fin k)) (r : ℕ) : Prop :=\n  ∀ G : SimpleGraph (Fin r), H ⊑ G ∨ (⊤ : SimpleGraph (Fin k)) ⊑ Gᶜ\n\n/-- Open Problem 2 of arXiv:2605.22077v2. The least Ramsey-good order is\n`R(H, Kₖ)`, and the maximum order of an exact host for `H` is `f(H)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (H : SimpleGraph (Fin k)), 3 ≤ k → H ≠ ⊤ → H ≠ ⊥ →\n    ∀ r : ℕ, caroTuzaZarbRamseyGood H r →\n      ∀ (m : ℕ) (G : SimpleGraph (Fin m)), caroTuzaZarbExact H G → m ≤ r\n",
+    "state": "preparing",
+    "target_digest": "b4c84cf2a8a38e046a1c78e47766cd0ec86b512fa935049cd6d2af9b18be69d0"
+  },
+  "target_id": "proposition"
+}
