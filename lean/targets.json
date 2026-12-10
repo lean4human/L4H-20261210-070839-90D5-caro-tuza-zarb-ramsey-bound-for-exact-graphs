@@ -24,6 +24,30 @@
           "value": "本题考察保证出现 $H$ 的普通子图副本或 $k$ 顶点独立集的拉姆齐阈值，能否同时限制每个 $H$-精确图的阶数。精确性允许出现 $H$ 的诱导副本，而这样的副本在拉姆齐阈值处就可能出现。"
         }
       },
+      "review": {
+        "boundary_cases": "The k ≥ 3 premise and complete or edgeless exclusions are explicit. Orders r < k cannot satisfy the Ramsey-good disjunction because neither side has an injection of k vertices, so no unsupported boundary case is introduced.",
+        "correspondence": {
+          "conclusion": "The target concludes m ≤ r for every exact host and every Ramsey-good order, which specializes at the least good order to the displayed f(H) ≤ R(H,K_k) direction.",
+          "correspondence": "Both decoded translations preserve the quantifiers, exclusions, and upper bound. Their inline and display delimiters, single command backslashes, and subscripts match the KaTeX 0.19.1 records. The Chinese display uses \\,? for question punctuation.",
+          "definitions": "The README and paper define H-exactness by induced k-vertex subgraphs that are copies of H or incomparable in both ordinary containment directions, matching G.comap e and the two negated ⊑ tests.",
+          "hypotheses": "The target uses 3 ≤ k, H ≠ ⊤, and H ≠ ⊥ on SimpleGraph (Fin k), which are exactly the finite simple graph order and complete/edgeless exclusions in the source.",
+          "reviewer": "site-review-lG-qLf33v1JmFTrYVTp8qFf_P8gtOK54fXZkJJ-rvP4",
+          "scope": "The fixed source is arXiv:2605.22077v2 §7 Open Problem 2 item 2. The same-paper independent coordinates are §7 Open Problem 1, its alternative two-sided tree bound, and §1 introductory problem 2 on g(H).",
+          "source_statement": "The paper's second numbered item in §7 asks for f(H) ≤ R(H,K_k) for every graph H on k ≥ 3 vertices outside {K_k,E_k}; the frozen target states the corresponding universal implication."
+        },
+        "dependencies": "The solution imports Target and the fixed TrureTuring module at commit c3ae0a23f40c23701aa24715c370ab49419de14b, whose result declaration has the same quantifier structure and proves the negation.",
+        "domains": "All variables range over finite simple graphs represented on Fin k, Fin m, or Fin r, and each embedding is an injective vertex map as required by the source's ordinary subgraph containment.",
+        "evidence": {
+          "audit_sha256": "a66794fb55ebfc9c313f1d4b69fe882713bc0cb815e00c26d41acf511083146d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3d5c0b289150e7b0eeaa794d152a2d665ba8751ad2c7ab9a08d26d7f67e33f4"
+        },
+        "nonvacuity": "For every admissible H the pattern itself is an exact host, and finite Ramsey theory supplies a good order. The fixed refutation witnesses both hypotheses at m = 4 and r = 3.",
+        "preparer": "site-publication-d9cbd17f683b8bcea334a7b3a09fcf7260886043",
+        "reviewer": "site-review-lG-qLf33v1JmFTrYVTp8qFf_P8gtOK54fXZkJJ-rvP4",
+        "source_sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835",
+        "target_digest": "b4c84cf2a8a38e046a1c78e47766cd0ec86b512fa935049cd6d2af9b18be69d0"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "d9cbd17f683b8bcea334a7b3a09fcf7260886043",
         "sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4c84cf2a8a38e046a1c78e47766cd0ec86b512fa935049cd6d2af9b18be69d0"
     }
   }
