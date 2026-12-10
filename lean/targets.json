@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070839-90D5-caro-tuza-zarb-ramsey-bound-for-exact-graphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 3$ and let $H$ be a finite simple graph on $k$ vertices with $H\\ne K_k$ and $H\\ne E_k$. Let $f(H)$ be the largest order of an $H$-exact graph. Does the inequality\n$$\nf(H)\\le R(H,K_k)\n$$\nhold for every such $k$ and $H$?",
+          "title": "Caro–Tuza–Zarb Open Problem 2 on the Ramsey bound for exact graphs",
+          "value": "The question tests whether the usual Ramsey threshold for finding a copy of $H$ or a $k$-vertex independent set also bounds the order of every $H$-exact graph. Exactness permits induced copies of $H$, which can occur at the Ramsey threshold."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 3$，$H$ 是一个有 $k$ 个顶点的有限简单图，且 $H\\ne K_k$、$H\\ne E_k$。记 $f(H)$ 为 $H$-精确图的最大阶数。对所有这样的 $k$ 和 $H$，是否都有\n$$\nf(H)\\le R(H,K_k)\\,?\n$$",
+          "title": "Caro–Tuza–Zarb 开放问题 2 中精确图的拉姆齐上界",
+          "value": "本题考察保证出现 $H$ 的普通子图副本或 $k$ 顶点独立集的拉姆齐阈值，能否同时限制每个 $H$-精确图的阶数。精确性允许出现 $H$ 的诱导副本，而这样的副本在拉姆齐阈值处就可能出现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Zsolt Tuza",
+          "Christina Zarb"
+        ],
+        "locator": "arXiv:2605.22077v2, §7 (Conclusion), Open Problem 2, second numbered item.",
+        "path": "README.md",
+        "prior_credit": "Caro, Tuza, and Zarb pose the bound in §7 and give $f(K_2\\sqcup K_1)=4$ in Fact 2.1(7). Proposition 3.5 supplies the four-cycle for the complementary pattern $P_3$, and Fact 2.1(5–6) transfers exactness and the value to the single-edge triple with host $2K_2$. Every three-vertex graph with an edge contains the single-edge triple as an ordinary subgraph. An edgeless triple has complete complement, and graphs of order less than three cannot contain either three-vertex pattern on the required side. Thus $R(K_2\\sqcup K_1,K_3)=3$ and the source's exact value yields a counterexample. The cited TrureTuring theorem formally refutes the universal bound using the order-four matching and Ramsey goodness at order three.",
+        "revision": "d9cbd17f683b8bcea334a7b3a09fcf7260886043",
+        "sha256": "586216c203aabfadd8332ec6c55c3f05034bee0bd024385a8e914e8984486835"
+      },
+      "state": "preparing",
+      "target_digest": "b4c84cf2a8a38e046a1c78e47766cd0ec86b512fa935049cd6d2af9b18be69d0"
+    }
+  }
 }
